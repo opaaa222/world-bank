@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Login</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  
+  <main id="login-screen" class="screen login-screen" aria-label="Modern bank login page">
+    <section class="login-visual">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <strong>NovaBank</strong>
+          <span>Private banking</span>
+        </div>
+      </div>
+
+      <div class="visual-main">
+        <span class="pill"><svg class="icon"><use href="#i-shield"/></svg> Protected session</span>
+        <h1>Banking access, kept beautifully calm.</h1>
+        <p>Sign in to a clean, secure workspace for balances, transfers, statements, cards, and portfolio activity.</p>
+
+        <article class="secure-card">
+          <div class="secure-card-top">
+            <div>
+              <h2>Security posture</h2>
+              <p>Device trust and biometric checks are active.</p>
+            </div>
+            <div class="secure-ring"><svg class="icon"><use href="#i-fingerprint"/></svg></div>
+          </div>
+          <div class="metric-grid">
+            <div class="metric"><span>Session risk</span><strong>Low</strong></div>
+            <div class="metric"><span>Vault status</span><strong>Locked</strong></div>
+            <div class="metric"><span>Last login</span><strong>08:42</strong></div>
+          </div>
+          <div class="secure-card-bottom">
+            <span class="mini-digits">**** 4829</span>
+            <span class="pill"><svg class="icon"><use href="#i-check"/></svg> Verified</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="login-footer">
+        <span>256-bit encrypted connection</span>
+        <span>Member services online</span>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <div class="form-shell">
+        <div class="form-heading">
+          <span class="pill light"><svg class="icon"><use href="#i-bank"/></svg> Trusted financial interface</span>
+          <h2>Sign in to your account</h2>
+          <p>Use your NovaBank ID to access your private dashboard.</p>
+        </div>
+
+        <form class="auth-card" id="loginForm">
+          <div class="field-stack">
+            <div class="field">
+              <label for="login-user">Username</label>
+              <div class="input-shell">
+                <svg class="icon"><use href="#i-user"/></svg>
+                <input id="login-user" name="username" placeholder="Enter username" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label for="login-password">Password</label>
+                <a href="#">Forgot password?</a>
+              </div>
+              <div class="input-shell">
+                <svg class="icon"><use href="#i-lock"/></svg>
+                <input id="login-password" name="password" type="password" placeholder="Enter password" required />
+                <svg class="icon toggle-password" id="togglePassword"><use href="#i-eye"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="check">
+              <input type="checkbox" style="display:none" checked>
+              <span class="box"><svg class="icon" style="width:14px;height:14px"><use href="#i-check"/></svg></span> Remember this device
+            </label>
+            <span>2FA required</span>
+          </div>
+
+          <div class="auth-actions">
+            <button class="primary-button" type="submit">Sign in securely <svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+
+          <div class="divider">or continue with</div>
+
+          <div class="secondary-grid">
+            <button class="ghost-button" type="button"><svg class="icon"><use href="#i-fingerprint"/></svg> Biometrics</button>
+            <button class="ghost-button" type="button"><svg class="icon"><use href="#i-phone"/></svg> Passkey</button>
+          </div>
+        </form>
+
+        <p class="signup-note">New client? <a href="register.html">Start registration</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

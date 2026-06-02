@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern FinTech Banking Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2"/><path d="M3 11h3c.8 0 1.6.3 2.1.9l1.1.9c1.6 1.6 4.1 1.6 5.7 0l1.1-.9c.5-.5 1.3-.9 2.1-.9H21"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-down-left" viewBox="0 0 24 24"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+    <symbol id="i-piggy" viewBox="0 0 24 24"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z"/><path d="M16 10h.01"/><path d="M2 8v1a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol>
+    <symbol id="i-money" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+  </svg>
+
+  <main class="screen" aria-label="FinTech banking dashboard mockup">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div class="brand-text">
+          <strong>NovaBank</strong>
+          <span>Private dashboard</span>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Primary">
+        <a class="nav-link active" href="#"><svg class="icon"><use href="#i-dashboard"/></svg><span>Dashboard</span></a>
+        <a class="nav-link" href="#"><svg class="icon"><use href="#i-wallet"/></svg><span>Accounts</span></a>
+        <a class="nav-link" href="#"><svg class="icon"><use href="#i-send"/></svg><span>Transfers</span></a>
+        <a class="nav-link" href="#"><svg class="icon"><use href="#i-receipt"/></svg><span>Statements</span></a>
+        <a class="nav-link" href="#"><svg class="icon"><use href="#i-chart"/></svg><span>Investments</span></a>
+      </nav>
+
+      <div class="nav-label">Workspace</div>
+      <nav class="nav-group" aria-label="Workspace">
+        <a class="nav-link" href="#"><svg class="icon"><use href="#i-user"/></svg><span>Profile</span></a>
+        <a class="nav-link" href="#"><svg class="icon"><use href="#i-shield"/></svg><span>Security</span></a>
+        <a class="nav-link" href="#"><svg class="icon"><use href="#i-settings"/></svg><span>Settings</span></a>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="mini-row">
+          <strong>Vault booster</strong>
+          <span class="chip">+4.8%</span>
+        </div>
+        <p>Roundups moved $184.20 into savings this month.</p>
+        <button class="sidebar-cta" type="button">
+          <svg class="icon"><use href="#i-piggy"/></svg>
+          Save more
+        </button>
+      </div>
+    </aside>
+
+    <section class="main">
+      <header class="topbar">
+        <div class="heading">
+          <p>Tuesday, June 2</p>
+          <h1>Welcome back, Maya</h1>
+        </div>
+
+        <div class="top-actions">
+          <label class="search">
+            <svg class="icon"><use href="#i-search"/></svg>
+            <input aria-label="Search dashboard" placeholder="Search payees, cards, statements" />
+          </label>
+          <button class="icon-button" type="button" title="Download statement" aria-label="Download statement">
+            <svg class="icon"><use href="#i-download"/></svg>
+          </button>
+          <button class="icon-button" type="button" title="Notifications" aria-label="Notifications">
+            <svg class="icon"><use href="#i-bell"/></svg>
+          </button>
+          <div class="avatar" aria-label="Maya Chen profile">MC</div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="left-stack">
+          <section>
+            <div class="section-title">
+              <h2>Account Overview</h2>
+              <button class="link-button" type="button">View all <svg class="icon"><use href="#i-chevron"/></svg></button>
+            </div>
+            <div class="account-grid">
+              <article class="card balance-card">
+                <div class="balance-top">
+                  <p class="label">Total balance</p>
+                  <span class="chip"><svg class="icon"><use href="#i-trend"/></svg> 12.6%</span>
+                </div>
+                <h2 class="balance-amount">$128,480.72</h2>
+                <p class="balance-sub">Across 6 active accounts</p>
+                <div class="balance-bottom">
+                  <span class="card-number">Platinum debit **** 4829</span>
+                  <span class="network" aria-hidden="true"><i></i><i></i></span>
+                </div>
+              </article>
+
+              <article class="card metric-card">
+                <div class="metric-top">
+                  <div>
+                    <h3>Savings</h3>
+                    <p class="metric-value">$42,850</p>
+                  </div>
+                  <div class="metric-icon"><svg class="icon"><use href="#i-piggy"/></svg></div>
+                </div>
+                <div class="sparkline" aria-label="Savings trend">
+                  <span style="height:38%"></span><span style="height:62%"></span><span style="height:48%"></span><span style="height:72%"></span><span style="height:88%"></span><span style="height:58%"></span><span style="height:78%"></span>
+                </div>
+              </article>
+
+              <article class="card metric-card">
+                <div class="metric-top">
+                  <div>
+                    <h3>Invested</h3>
+                    <p class="metric-value">$68,320</p>
+                  </div>
+                  <div class="metric-icon cyan"><svg class="icon"><use href="#i-chart"/></svg></div>
+                </div>
+                <div class="sparkline" aria-label="Investment trend">
+                  <span style="height:56%"></span><span style="height:42%"></span><span style="height:69%"></span><span style="height:51%"></span><span style="height:84%"></span><span style="height:76%"></span><span style="height:92%"></span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="two-column">
+            <article class="card transfer-card">
+              <div class="section-title">
+                <h2>Quick Transfer</h2>
+                <span>Instant ACH</span>
+              </div>
+              <div class="recipient-row" aria-label="Transfer recipients">
+                <button class="recipient active" type="button" aria-label="Send to Ava">AV</button>
+                <button class="recipient" type="button" aria-label="Send to Leo">LH</button>
+                <button class="recipient" type="button" aria-label="Send to Iris">IR</button>
+                <button class="recipient" type="button" aria-label="Send to Jay">JK</button>
+                <button class="recipient add-recipient" type="button" title="Add recipient" aria-label="Add recipient">
+                  <svg class="icon"><use href="#i-plus"/></svg>
+                </button>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="amount">Amount</label>
+                  <div class="input-shell">
+                    <span>$</span>
+                    <input id="amount" value="1,250.00" aria-label="Transfer amount" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="from">From</label>
+                  <div class="input-shell">
+                    <svg class="icon"><use href="#i-card"/></svg>
+                    <input id="from" value="Main checking" aria-label="Transfer source" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="quick-amounts">
+                <button class="amount-pill" type="button">$100</button>
+                <button class="amount-pill active" type="button">$250</button>
+                <button class="amount-pill" type="button">$500</button>
+                <button class="amount-pill" type="button">$1k</button>
+              </div>
+
+              <button class="send-button" type="button">
+                Send money
+                <svg class="icon"><use href="#i-send"/></svg>
+              </button>
+            </article>
+
+            <article class="card cashflow-card">
+              <div class="section-title">
+                <h2>Cashflow</h2>
+                <button class="link-button" type="button">Monthly <svg class="icon"><use href="#i-chevron"/></svg></button>
+              </div>
+              <div class="chart-area" aria-label="Cashflow bar chart">
+                <div class="bars">
+                  <span class="bar" style="height:42%"></span>
+                  <span class="bar income" style="height:72%"></span>
+                  <span class="bar" style="height:55%"></span>
+                  <span class="bar pending" style="height:88%"></span>
+                  <span class="bar" style="height:48%"></span>
+                  <span class="bar income" style="height:66%"></span>
+                  <span class="bar" style="height:78%"></span>
+                </div>
+                <div class="axis"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+              </div>
+            </article>
+          </section>
+
+          <section class="card transactions-card">
+            <div class="section-title">
+              <h2>Recent Transactions</h2>
+              <button class="link-button" type="button">Filter <svg class="icon"><use href="#i-chevron"/></svg></button>
+            </div>
+            <div class="transactions-list">
+              <article class="transaction">
+                <div class="transaction-icon green"><svg class="icon"><use href="#i-down-left"/></svg></div>
+                <div><h3>Acme Payroll</h3><p>Salary deposit - Checking</p></div>
+                <div class="amount positive">+$8,420.00</div>
+              </article>
+              <article class="transaction">
+                <div class="transaction-icon rose"><svg class="icon"><use href="#i-up-right"/></svg></div>
+                <div><h3>Brooklyn Loft</h3><p>Monthly rent - Card 4829</p></div>
+                <div class="amount">-$2,800.00</div>
+              </article>
+              <article class="transaction">
+                <div class="transaction-icon amber"><svg class="icon"><use href="#i-money"/></svg></div>
+                <div><h3>Green Market</h3><p>Groceries - Contactless</p></div>
+                <div class="amount">-$184.32</div>
+              </article>
+              <article class="transaction">
+                <div class="transaction-icon"><svg class="icon"><use href="#i-bank"/></svg></div>
+                <div><h3>Index Fund Sweep</h3><p>Automated investing - Brokerage</p></div>
+                <div class="amount">-$1,500.00</div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <aside class="right-stack">
+          <section class="card profile-card">
+            <div class="section-title">
+              <h2>Profile Overview</h2>
+              <button class="icon-button" type="button" title="Profile menu" aria-label="Profile menu">
+                <svg class="icon"><use href="#i-more"/></svg>
+              </button>
+            </div>
+            <div class="profile-head">
+              <div class="avatar profile-avatar">MC</div>
+              <div class="profile-name">
+                <h2>Maya Chen</h2>
+                <p>Private client - Tier 4</p>
+              </div>
+            </div>
+
+            <div class="profile-stats">
+              <div class="stat"><span>Score</span><strong>812</strong></div>
+              <div class="stat"><span>Cards</span><strong>04</strong></div>
+              <div class="stat"><span>Limits</span><strong>$55k</strong></div>
+            </div>
+
+            <div class="security-line">
+              <svg class="icon"><use href="#i-badge"/></svg>
+              <div>
+                <strong>Verified identity</strong>
+                <span>Biometric login enabled</span>
+              </div>
+              <svg class="icon"><use href="#i-shield"/></svg>
+            </div>
+          </section>
+
+          <section class="card activity-card">
+            <div class="section-title">
+              <h2>Spending Mix</h2>
+              <span>June budget</span>
+            </div>
+
+            <div class="budget-ring" aria-label="Budget used">
+              <div>
+                <strong>68%</strong>
+                <span>used</span>
+              </div>
+            </div>
+
+            <div class="category-list">
+              <div class="category">
+                <div class="category-name"><span class="dot"></span> Housing</div>
+                <strong>$2,800</strong>
+                <div class="progress"><span style="width:78%"></span></div>
+              </div>
+              <div class="category">
+                <div class="category-name"><span class="dot cyan"></span> Travel</div>
+                <strong>$940</strong>
+                <div class="progress"><span class="cyan" style="width:44%"></span></div>
+              </div>
+              <div class="category">
+                <div class="category-name"><span class="dot amber"></span> Food</div>
+                <strong>$612</strong>
+                <div class="progress"><span class="amber" style="width:53%"></span></div>
+              </div>
+              <div class="category">
+                <div class="category-name"><span class="dot rose"></span> Shopping</div>
+                <strong>$388</strong>
+                <div class="progress"><span class="rose" style="width:31%"></span></div>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

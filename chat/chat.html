@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<link rel="stylesheet" href="chat.css">
+
+</head>
+<body>
+    
+<!-- ჩატის გამოსაძახებელი მცურავი ღილაკი -->
+<button class="chat-toggle-btn" id="chatToggleBtn">
+  <span class="icon">💬</span>
+</button>
+
+<!-- მთავარი ჩატბოტის ფანჯარა -->
+<div class="chat-window glass-effect hidden" id="chatWindow">
+  
+  <!-- ჩატის ჰედერი (AI ავატარით) -->
+  <div class="chat-header">
+    <div class="ai-profile">
+      <div class="ai-avatar">🤖</div>
+      <div class="ai-info">
+        <h4>FinAI Assistant</h4>
+        <span class="status">ონლაინ</span>
+      </div>
+    </div>
+    <button class="close-btn" id="chatCloseBtn">✖</button>
+  </div>
+
+  <!-- შეტყობინებების ველი -->
+  <div class="chat-messages" id="chatMessages">
+    <!-- AI-ს შეტყობინება -->
+    <div class="message ai-message">
+      <p>გამარჯობა! მე ვარ თქვენი ფინანსური AI ასისტენტი. რით შემიძლია დაგეხმაროთ დღეს?</p>
+    </div>
+    
+   
+    <div class="message user-message">
+      <p>გადარიცხვის გაკეთება მინდა.</p>
+    </div>
+  </div>
+
+
+  <div class="chat-input-area">
+    <input type="text" id="chatInput" placeholder="მოგვწერეთ აქ...">
+    <button class="send-btn" id="sendBtn">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
+        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+      </svg>
+    </button>
+  </div>
+
+</div>
+<script src="./chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Registration</title>
+  <link rel="stylesheet" href="reg.css" />
+</head>
+<body>
+
+  <main id="register-screen" class="screen register-screen" aria-label="Banking registration ID verification">
+    <aside class="register-sidebar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <strong>NovaBank</strong>
+          <span>Account opening</span>
+        </div>
+      </div>
+
+      <div class="stepper" aria-label="Registration steps">
+        <div class="step done">
+          <div class="step-number"><svg class="icon" style="width:17px;height:17px"><use href="#i-check"/></svg></div>
+          <div><strong>Profile</strong><span>Personal details</span></div>
+        </div>
+        <div class="step done">
+          <div class="step-number"><svg class="icon" style="width:17px;height:17px"><use href="#i-check"/></svg></div>
+          <div><strong>Contact</strong><span>Email and phone</span></div>
+        </div>
+        <div class="step active">
+          <div class="step-number">03</div>
+          <div><strong>ID verification</strong><span>Document review</span></div>
+        </div>
+        <div class="step">
+          <div class="step-number">04</div>
+          <div><strong>Security</strong><span>Passkey setup</span></div>
+        </div>
+      </div>
+
+      <div class="support-card">
+        <strong>Need help?</strong>
+        <p>Verification support is available while your documents are reviewed.</p>
+      </div>
+    </aside>
+
+    <section class="register-main">
+      <header class="register-topbar">
+        <a href="login.html" class="ghost-button"><svg class="icon"><use href="#i-left"/></svg> Back</a>
+        
+        <div class="register-title">
+          <p>Step 3 of 4</p>
+          <h1>Verify your identity</h1>
+        </div>
+        <div class="register-actions">
+          <span class="pill light"><svg class="icon"><use href="#i-shield"/></svg> Secure upload</span>
+          <button class="icon-button" type="button" aria-label="Notifications"><svg class="icon"><use href="#i-badge"/></svg></button>
+        </div>
+      </header>
+
+      <div class="register-content">
+        <section class="verification-card">
+          <div class="section-head">
+            <div>
+              <h2>Identity verification</h2>
+              <p>Complete the required checks before creating security credentials. Validation appears inline as each item is reviewed.</p>
+            </div>
+            <div class="progress-shell">
+              <div class="progress-copy"><span>Progress</span><span>72%</span></div>
+              <div class="progress"><span></span></div>
+            </div>
+          </div>
+
+          <form id="registerForm">
+            <div class="register-grid">
+              <div class="verify-field">
+                <label for="legal-name">Legal name</label>
+                <div class="input-shell success">
+                  <svg class="icon"><use href="#i-user"/></svg>
+                  <input id="legal-name" value="Maya Chen" aria-label="Legal name" readonly />
+                  <svg class="icon" style="color:#108241"><use href="#i-check"/></svg>
+                </div>
+                <span class="status-note success"><svg class="icon" style="width:15px;height:15px"><use href="#i-check"/></svg> Matches submitted profile</span>
+              </div>
+
+              <div class="verify-field">
+                <label for="document-type">Document type</label>
+                <div class="input-shell">
+                  <svg class="icon"><use href="#i-id"/></svg>
+                  <input id="document-type" value="US passport" aria-label="Document type" readonly />
+                  <span></span>
+                </div>
+                <span class="status-note pending"><svg class="icon" style="width:15px;height:15px"><use href="#i-file"/></svg> OCR scan in progress</span>
+              </div>
+
+              <div class="verify-field">
+                <label for="dob">Date of birth</label>
+                <div class="input-shell success">
+                  <svg class="icon"><use href="#i-badge"/></svg>
+                  <input id="dob" value="08 / 14 / 1991" aria-label="Date of birth" readonly />
+                  <svg class="icon" style="color:#108241"><use href="#i-check"/></svg>
+                </div>
+                <span class="status-note success"><svg class="icon" style="width:15px;height:15px"><use href="#i-check"/></svg> Age requirement passed</span>
+              </div>
+
+              <div class="verify-field">
+                <label for="ssn">Personal Number</label>
+                <div class="input-shell success">
+                  <svg class="icon"><use href="#i-lock"/></svg>
+                  <input id="ssn" value="01012345678" aria-label="Personal ID" readonly />
+                  <svg class="icon" style="color:#108241"><use href="#i-check"/></svg>
+                </div>
+                <span class="status-note success"><svg class="icon" style="width:15px;height:15px"><use href="#i-check"/></svg> Government record matched</span>
+              </div>
+            </div>
+
+            <div class="upload-grid">
+              <article class="upload-box success">
+                <div class="upload-top">
+                  <div class="upload-icon"><svg class="icon"><use href="#i-id"/></svg></div>
+                  <span class="status-chip success"><svg class="icon" style="width:14px;height:14px"><use href="#i-check"/></svg> Approved</span>
+                </div>
+                <div>
+                  <h3>ID front</h3>
+                  <p>Document edges detected with readable name and birth date.</p>
+                </div>
+              </article>
+
+              <article class="upload-box error" id="reuploadBtn">
+                <div class="upload-top">
+                  <div class="upload-icon"><svg class="icon"><use href="#i-alert"/></svg></div>
+                  <span class="status-chip error"><svg class="icon" style="width:14px;height:14px"><use href="#i-alert"/></svg> Error</span>
+                </div>
+                <div>
+                  <h3>ID back</h3>
+                  <p>Image is too blurry. Click here to retake.</p>
+                </div>
+              </article>
+              
+              <input type="file" id="fileUpload" style="display: none;" accept="image/*">
+
+              <article class="upload-box success">
+                <div class="upload-top">
+                  <div class="upload-icon"><svg class="icon"><use href="#i-face"/></svg></div>
+                  <span class="status-chip success"><svg class="icon" style="width:14px;height:14px"><use href="#i-check"/></svg> Matched</span>
+                </div>
+                <div>
+                  <h3>Selfie check</h3>
+                  <p>Face match confirmed against the submitted identity document.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="form-footer">
+              <button class="primary-button" type="submit">Continue to security <svg class="icon"><use href="#i-arrow"/></svg></button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="summary-card">
+           <div class="summary-visual">
+            <div class="id-card-graphic">
+              <h3>Verification score</h3>
+              <div class="id-lines"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="checklist">
+            <div class="check-item"><div class="small-icon good"><svg class="icon"><use href="#i-check"/></svg></div><div><strong>Email confirmed</strong><span>maya.chen@example.com</span></div><span class="status-chip success">Done</span></div>
+            <div class="check-item"><div class="small-icon good"><svg class="icon"><use href="#i-phone"/></svg></div><div><strong>Phone verified</strong><span>SMS code accepted</span></div><span class="status-chip success">Done</span></div>
+          </div>
+          <div class="risk-box">
+            <strong>Trust readiness</strong>
+            <div class="risk-meter"><span></span></div>
+            <p>Ready for final validation from server.</p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="reg.js"></script>
+</body>
+</html>
